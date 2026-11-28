@@ -77,44 +77,49 @@ The verifier deliberately rejects some combinations:
 
 ## Quick start (verifier)
 
+Install the verifier:
+
+| Channel | Command |
+|---|---|
+| Homebrew | `brew install breaktroughf1/tap/pramaan` |
+| Container | `docker run --rm ghcr.io/breaktroughf1/pramaan version` (mount your config at `/etc/pramaan/pramaan.json`; listens on 8080) |
+| Binaries | [GitHub releases](https://github.com/Breaktroughf1/pramaan/releases), signed with Sigstore, with SLSA provenance and SBOMs |
+| Source | `cd server && go build -o pramaan ./cmd/pramaan` |
+
 Generate the three secrets. Run `pramaan gen-key` three times; the third key becomes `PRAMAAN_API_KEYS`, which can hold several comma-separated keys.
 
 ```bash
-cd server && go build -o pramaan ./cmd/pramaan
+export PRAMAAN_AUDIT_KEY=$(pramaan gen-key)
 ```
 
 ```bash
-export PRAMAAN_AUDIT_KEY=$(./pramaan gen-key)
+export PRAMAAN_STORE_KEY=$(pramaan gen-key)
 ```
 
 ```bash
-export PRAMAAN_STORE_KEY=$(./pramaan gen-key)
-```
-
-```bash
-export PRAMAAN_API_KEYS=$(./pramaan gen-key)
+export PRAMAAN_API_KEYS=$(pramaan gen-key)
 ```
 
 Fetch the attestation roots, then edit `deploy/pramaan.example.json` (package name, signer digest, App ID, rpId):
 
 ```bash
-../scripts/fetch-attestation-roots.sh /etc/pramaan
+scripts/fetch-attestation-roots.sh /etc/pramaan
 ```
 
 Start the verifier:
 
 ```bash
-./pramaan serve --config ../deploy/pramaan.example.json
+pramaan serve --config deploy/pramaan.example.json
 ```
 
 Produce the evidence pack, and verify the audit log independently:
 
 ```bash
-./pramaan evidence --config ../deploy/pramaan.example.json --controls ../deploy/controls.example.json --out evidence.md
+pramaan evidence --config deploy/pramaan.example.json --controls deploy/controls.example.json --out evidence.md
 ```
 
 ```bash
-./pramaan verify-log --audit /var/lib/pramaan/audit.jsonl
+pramaan verify-log --audit /var/lib/pramaan/audit.jsonl
 ```
 
 ## Quick start (app)

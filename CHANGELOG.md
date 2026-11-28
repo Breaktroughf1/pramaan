@@ -14,6 +14,9 @@ First release.
 - `pramaan_flutter`: Android Keystore + BiometricPrompt, and iOS Secure Enclave + App Attest.
 - Cross-language test vectors.
 
+### Distribution
+- Signed release archives for Linux, macOS and Windows (amd64 and arm64) with SBOMs and SLSA provenance, a signed container image (`ghcr.io/breaktroughf1/pramaan`) and a Homebrew formula (`breaktroughf1/tap/pramaan`).
+
 ### Security
 - Android attestation fails closed: `android.signers` and `android.revocationsFile` are required whenever Android attestation is enabled.
 - An Android key with an authentication timeout no longer counts as user-authentication-bound, since it can sign without a fresh biometric or PIN.

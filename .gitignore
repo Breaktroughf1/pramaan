@@ -6,3 +6,4 @@ pubspec.lock
 *.cov
 evidence*.md
 !docs/*.md
+dist/
