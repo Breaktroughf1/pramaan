@@ -29,7 +29,11 @@ func head(major byte, n int) []byte {
 }
 
 func coseKey(pub *ecdsa.PublicKey) []byte {
-	x, y := pub.X.FillBytes(make([]byte, 32)), pub.Y.FillBytes(make([]byte, 32))
+	raw, err := pub.Bytes()
+	if err != nil {
+		panic(err)
+	}
+	x, y := raw[1:33], raw[33:]
 	var b bytes.Buffer
 	b.Write([]byte{0xa5, 0x01, 0x02, 0x03, 0x26, 0x20, 0x01, 0x21})
 	b.Write(head(2, 32))

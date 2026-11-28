@@ -1,5 +1,9 @@
 # Pramaan
 
+[![ci](https://github.com/Breaktroughf1/pramaan/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Breaktroughf1/pramaan/actions/workflows/ci.yml)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/Breaktroughf1/pramaan/badge)](https://scorecard.dev/viewer/?uri=github.com/Breaktroughf1/pramaan)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 **Proof, not OTPs.** Pramaan is an open-source second-factor kit for Indian payment, lending and wallet apps built with Flutter. It provides:
 
 - **Device binding with hardware-backed keys:**

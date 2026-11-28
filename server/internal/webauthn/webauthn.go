@@ -160,8 +160,8 @@ func coseToKey(m cbor.Map) (crypto.PublicKey, int64, error) {
 		if crv != 1 || !ok1 || !ok2 || len(x) != 32 || len(y) != 32 {
 			return nil, 0, errors.New("webauthn: bad EC2 key")
 		}
-		pub := &ecdsa.PublicKey{Curve: elliptic.P256(), X: new(big.Int).SetBytes(x), Y: new(big.Int).SetBytes(y)}
-		if _, err := pub.ECDH(); err != nil {
+		pub, err := ecdsa.ParseUncompressedPublicKey(elliptic.P256(), append(append([]byte{4}, x...), y...))
+		if err != nil {
 			return nil, 0, errors.New("webauthn: EC point not on curve")
 		}
 		return pub, alg, nil

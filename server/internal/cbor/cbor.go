@@ -127,8 +127,9 @@ func (d *decoder) item(depth int) (any, error) {
 		if err := d.need(arg); err != nil {
 			return nil, err
 		}
-		v := d.b[d.off : d.off+int(arg)]
-		d.off += int(arg)
+		n := int(arg) //nolint:gosec // need(arg) bounds arg by len(d.b)-d.off
+		v := d.b[d.off : d.off+n]
+		d.off += n
 		if major == 3 {
 			return string(v), nil
 		}
