@@ -72,8 +72,10 @@ func setup(t *testing.T) *env {
 	roots := filepath.Join(dir, "roots.pem")
 	os.WriteFile(roots, android.RootPEM, 0o600)
 	signer := attest.SignerDigest([]byte("release-cert"))
-	cfgJSON := fmt.Sprintf(`{"organisation":"Demo Bank","dataDir":%q,"android":{"rootsFile":%q,"packages":["in.demobank.app"],"signers":[%q]},
-		"externalFactors":["sms_otp"],"policy":{"newDeviceCoolingHours":0}}`, filepath.Join(dir, "data"), roots, signer)
+	revocations := filepath.Join(dir, "status.json")
+	os.WriteFile(revocations, []byte(`{"entries":{}}`), 0o600)
+	cfgJSON := fmt.Sprintf(`{"organisation":"Demo Bank","dataDir":%q,"android":{"rootsFile":%q,"packages":["in.demobank.app"],"signers":[%q],"revocationsFile":%q},
+		"externalFactors":["sms_otp"],"policy":{"newDeviceCoolingHours":0}}`, filepath.Join(dir, "data"), roots, signer, revocations)
 	cfgPath := filepath.Join(dir, "pramaan.json")
 	os.WriteFile(cfgPath, []byte(cfgJSON), 0o600)
 	cfg, err := Load(cfgPath)

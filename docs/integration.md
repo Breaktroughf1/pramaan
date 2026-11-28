@@ -15,14 +15,15 @@ Run `pramaan serve` on a private network reachable only from your backend.
 
 - **Storage:** the bundled store is single-instance. It keeps state in memory and in an encrypted snapshot (`dataDir/state.enc`). To run several instances, implement `store.Store` on your database. Every method must be atomic, and `TakeChallenge` must be single-use under concurrency.
 - **Audit log:** `dataDir/audit.jsonl` is append-only and hash-chained. Ship it to your log archive, and record `GET /v1/audit/head` in a separate system on a schedule, so that rewriting the whole file is detectable.
-- **Attestation status:** refresh Android's attestation status list daily. It is how revoked or leaked attestation keys are detected.
+- **Attestation status (required for Android):** save `https://android.googleapis.com/attestation/status` to the file named by `android.revocationsFile` and refresh it daily, for example with a cron job running `curl -fsSo /var/lib/pramaan/android-attestation-status.json https://android.googleapis.com/attestation/status`, then restart or reload Pramaan. It is how revoked or leaked attestation keys are detected. Pramaan refuses to start with Android enabled and no status file.
 
 ## 2. Configure app identity
 
 **Android**
 - `android.packages`: your application ID.
-- `android.signers`: the SHA-256 of your release signing certificate. With Play App Signing, use the certificate shown in Play Console. Run `keytool -printcert -jarfile app.apk` and remove the colons.
+- `android.signers` (required): the SHA-256 of your release signing certificate. Without it a repackaged app would be accepted, so Pramaan refuses to start. With Play App Signing, use the certificate shown in Play Console. Run `keytool -printcert -jarfile app.apk` and remove the colons.
 - `requireVerifiedBoot: true` rejects devices with unlocked bootloaders or custom ROMs.
+- A key counts as user-authentication-bound only when the hardware requires a biometric or PIN for **every** use. A key created with an authentication timeout counts as possession only. The plugin always creates per-use keys.
 - `requireStrongBox` limits binding to phones with a secure element. Many mid-range phones in India lack one, so start with `false` and watch the `securityLevel` distribution in the evidence pack.
 
 **iOS**

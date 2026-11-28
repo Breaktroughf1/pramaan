@@ -33,6 +33,7 @@ const (
 	tagECCurve     = 10
 	tagNoAuth      = 503
 	tagUserAuth    = 504
+	tagAuthTimeout = 505
 	tagRootOfTrust = 704
 	tagAppID       = 709
 )
@@ -57,6 +58,7 @@ type authList struct {
 	noAuth       bool
 	userAuthType int
 	hasUserAuth  bool
+	authTimeout  int64 // seconds; > 0 means one unlock authorises use for that long
 	rootOfTrust  *rootOfTrust
 	appID        []byte
 }
@@ -107,6 +109,10 @@ func parseAuthList(raw asn1.RawValue) (*authList, error) {
 				return nil, fmt.Errorf("userAuthType: %w", err)
 			}
 			al.hasUserAuth = true
+		case tagAuthTimeout:
+			if _, err := asn1.Unmarshal(inner, &al.authTimeout); err != nil {
+				return nil, fmt.Errorf("authTimeout: %w", err)
+			}
 		case tagRootOfTrust:
 			var r rootOfTrust
 			if _, err := asn1.Unmarshal(inner, &r); err != nil {
@@ -171,6 +177,9 @@ func (v *Verifier) android(r Request) (*Result, error) {
 	default:
 		return nil, errors.New("attest: key is software-backed, not in secure hardware")
 	}
+	if km := int(kd.KeymasterSecurityLevel); km != secTEE && km != secStrongBox {
+		return nil, errors.New("attest: KeyMint reports a software security level")
+	}
 	if v.RequireStrongBox && res.SecurityLevel != LevelStrongBox {
 		return nil, errors.New("attest: StrongBox is required by policy")
 	}
@@ -185,7 +194,9 @@ func (v *Verifier) android(r Request) (*Result, error) {
 	if hw.algorithm != algEC || hw.curve != curveP256 || !slices.Contains(hw.purposes, purposeSign) {
 		return nil, errors.New("attest: hardware does not enforce an EC P-256 signing key")
 	}
-	if hw.hasUserAuth && !hw.noAuth && hw.userAuthType&(authPassword|authBiometric) != 0 {
+	// User authentication counts only when it is required for every use: a
+	// key with an auth timeout can sign without a fresh biometric or PIN.
+	if hw.hasUserAuth && !hw.noAuth && hw.authTimeout == 0 && hw.userAuthType&(authPassword|authBiometric) != 0 {
 		res.UserAuthBound = true
 		res.BiometricOnly = hw.userAuthType == authBiometric
 	}

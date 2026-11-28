@@ -66,6 +66,8 @@ type androidOpts struct {
 	locked       bool
 	pkg          string
 	signerDigest []byte
+	authTimeout  int64
+	kmLevel      *int
 }
 
 func buildKeyDescription(challenge []byte, o androidOpts) pkix.Extension {
@@ -80,13 +82,20 @@ func buildKeyDescription(challenge []byte, o androidOpts) pkix.Extension {
 	if o.userAuth != 0 {
 		hw = append(hw, explicit(tagUserAuth, must(asn1.Marshal(o.userAuth))))
 	}
+	if o.authTimeout != 0 {
+		hw = append(hw, explicit(tagAuthTimeout, must(asn1.Marshal(o.authTimeout))))
+	}
+	km := o.level
+	if o.kmLevel != nil {
+		km = *o.kmLevel
+	}
 	hw = append(hw, explicit(tagRootOfTrust, must(asn1.Marshal(rootOfTrust{VerifiedBootKey: make([]byte, 32),
 		DeviceLocked: o.locked, VerifiedBootState: asn1.Enumerated(o.bootState), VerifiedBootHash: make([]byte, 32)}))))
 	app := must(asn1.Marshal(applicationID{PackageInfos: []packageInfo{{PackageName: []byte(o.pkg), Version: 42}},
 		SignatureDigests: [][]byte{o.signerDigest}}))
 	sw := [][]byte{explicit(tagAppID, must(asn1.Marshal(app)))}
 	kd := keyDescription{AttestationVersion: 300, AttestationSecurityLevel: asn1.Enumerated(o.level), KeymasterVersion: 300,
-		KeymasterSecurityLevel: asn1.Enumerated(o.level), AttestationChallenge: challenge, UniqueID: []byte{},
+		KeymasterSecurityLevel: asn1.Enumerated(km), AttestationChallenge: challenge, UniqueID: []byte{},
 		SoftwareEnforced: seq(sw...), TeeEnforced: seq(hw...)}
 	return pkix.Extension{Id: OIDKeyDescription, Value: must(asn1.Marshal(kd))}
 }
@@ -187,6 +196,29 @@ func TestAndroidNoUserAuth(t *testing.T) {
 	res, _ = f.ver.Verify(f.req)
 	if !res.UserAuthBound || res.BiometricOnly {
 		t.Errorf("biometric-or-PIN key: %+v", res)
+	}
+}
+
+func TestAndroidAuthTimeoutIsNotPerUse(t *testing.T) {
+	o := goodOpts()
+	o.authTimeout = 300
+	f := newAndroid(t, o)
+	res, err := f.ver.Verify(f.req)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if res.UserAuthBound || res.BiometricOnly {
+		t.Fatalf("a key usable for 300 s after one unlock must not count as user-auth-bound: %+v", res)
+	}
+}
+
+func TestAndroidSoftwareKeyMintRejected(t *testing.T) {
+	o := goodOpts()
+	sw := secSoftware
+	o.kmLevel = &sw
+	f := newAndroid(t, o)
+	if _, err := f.ver.Verify(f.req); err == nil || !strings.Contains(err.Error(), "software security level") {
+		t.Fatalf("software KeyMint must be rejected, got %v", err)
 	}
 }
 

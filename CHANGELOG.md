@@ -11,3 +11,9 @@
 - `pramaan_core` (Dart): payload parsing that matches the Go server byte for byte, Indian amount formatting, TOTP, and device-binding and approval flows.
 - `pramaan_flutter`: Android Keystore + BiometricPrompt, and iOS Secure Enclave + App Attest.
 - Cross-language test vectors.
+
+### Security
+- Android attestation fails closed: `android.signers` and `android.revocationsFile` are required whenever Android attestation is enabled.
+- An Android key with an authentication timeout no longer counts as user-authentication-bound, since it can sign without a fresh biometric or PIN.
+- KeyMint's own security level must be TEE or StrongBox, not only the attestation security level.
+- Built with Go 1.27.4; CI runs govulncheck, CodeQL and OpenSSF Scorecard.

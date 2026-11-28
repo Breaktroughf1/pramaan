@@ -103,6 +103,12 @@ func Load(path string) (*Config, error) {
 	if c.Android.RootsFile != "" && len(c.Android.Packages) == 0 {
 		return nil, errors.New("config: android.packages must list your app's package name")
 	}
+	if c.Android.RootsFile != "" && len(c.Android.Signers) == 0 {
+		return nil, errors.New("config: android.signers must list the SHA-256 of your release signing certificate; without it a repackaged app is accepted")
+	}
+	if c.Android.RootsFile != "" && c.Android.RevocationsFile == "" {
+		return nil, errors.New("config: android.revocationsFile is required: save https://android.googleapis.com/attestation/status and refresh it daily, or revoked device keys are accepted")
+	}
 	if c.Apple.RootsFile != "" && len(c.Apple.AppIDs) == 0 {
 		return nil, errors.New("config: apple.appIds must list TEAMID.bundle.id")
 	}
