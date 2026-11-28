@@ -1,0 +1,4 @@
+# Local development inside the monorepo; not used when published.
+dependency_overrides:
+  pramaan_core:
+    path: ../pramaan_core

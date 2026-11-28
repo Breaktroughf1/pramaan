@@ -1,0 +1,15 @@
+{
+  "cases": [
+    {
+      "challenge": "MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY",
+      "spki": "c3BraS1ieXRlcy1leGFtcGxl",
+      "clientDataHash": "aMGBSwnr7bsQgypTfTD72zOUXEh-F5ElUzeCwGnTV7M"
+    },
+    {
+      "challenge": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "spki": "MFkwEw",
+      "clientDataHash": "SYNxwNR9z1gG7FRqtQ_3I95erYWtlCbtKWZvFEPnzLg"
+    }
+  ],
+  "note": "clientDataHash = SHA-256(\"pramaan-appattest-v1\" || challenge || spki)"
+}

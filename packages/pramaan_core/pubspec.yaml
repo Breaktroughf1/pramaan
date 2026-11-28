@@ -1,0 +1,14 @@
+name: pramaan_core
+description: >-
+  Platform-independent core of Pramaan: canonical transaction payloads,
+  device-binding and approval flows, TOTP, and the DeviceKeyStore interface
+  implemented by pramaan_flutter.
+version: 0.1.0
+repository: https://github.com/BreaktroughF1/pramaan
+environment:
+  sdk: ^3.3.0
+dependencies:
+  crypto: ^3.0.3
+dev_dependencies:
+  lints: ^4.0.0
+  test: ^1.25.0

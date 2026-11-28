@@ -1,0 +1,39 @@
+{
+  "organisation": "Demo Bank Ltd",
+  "listen": "127.0.0.1:8080",
+  "dataDir": "/var/lib/pramaan",
+  "txnTtlSeconds": 300,
+  "challengeTtlSeconds": 300,
+  "maxAttempts": 3,
+  "android": {
+    "rootsFile": "/etc/pramaan/google-attestation-roots.pem",
+    "packages": ["in.demobank.app"],
+    "signers": ["<sha256 hex of your release signing certificate>"],
+    "revocationsFile": "/var/lib/pramaan/android-attestation-status.json",
+    "requireStrongBox": false,
+    "requireVerifiedBoot": true
+  },
+  "apple": {
+    "rootsFile": "/etc/pramaan/Apple_App_Attestation_Root_CA.pem",
+    "appIds": ["ABCDE12345.in.demobank.app"],
+    "allowDevelopment": false
+  },
+  "allowUnattested": false,
+  "webauthn": {
+    "rpId": "demobank.in",
+    "origins": ["https://demobank.in", "android:apk-key-hash:<base64url sha256 of signing cert>"],
+    "requireUserVerification": true
+  },
+  "totpIssuer": "Demo Bank",
+  "externalFactors": ["sms_otp"],
+  "policy": {
+    "minCategories": 2,
+    "minFactors": 1,
+    "requireDynamic": true,
+    "requireTxnBinding": true,
+    "newDeviceCoolingHours": 24,
+    "newDeviceLimitMinorUnits": 500000,
+    "trustDeviceAssertedUserVerification": true,
+    "passkeyUserVerificationCounts": false
+  }
+}

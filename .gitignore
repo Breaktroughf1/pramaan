@@ -1,0 +1,8 @@
+/server/pramaan
+/server/data/
+.dart_tool/
+build/
+pubspec.lock
+*.cov
+evidence*.md
+!docs/*.md

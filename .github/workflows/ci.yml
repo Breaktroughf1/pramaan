@@ -1,0 +1,67 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  server:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: server
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: server/go.mod
+      - run: go vet ./...
+      - run: go test -race ./...
+      - uses: golangci/golangci-lint-action@v8
+        with:
+          version: v2.5.0
+          working-directory: server
+      - name: Shared vectors must be up to date
+        run: |
+          go test ./internal/txn -run Vectors -update
+          UPDATE_VECTORS=1 go test ./internal/attest -run ClientDataHash
+          git diff --exit-code ../testdata/vectors
+
+  dart-core:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/pramaan_core
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: "3.5.4"
+      - run: dart pub get
+      - run: dart format --output=none --set-exit-if-changed .
+      - run: dart analyze --fatal-infos
+      - run: dart test
+
+  flutter-plugin:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/pramaan_flutter
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.24.5"
+      - run: flutter pub get
+      - run: flutter analyze
+      - run: flutter test
