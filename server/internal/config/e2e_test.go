@@ -18,11 +18,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/BreaktroughF1/pramaan/server/internal/attest"
-	"github.com/BreaktroughF1/pramaan/server/internal/attest/attesttest"
-	"github.com/BreaktroughF1/pramaan/server/internal/audit"
-	"github.com/BreaktroughF1/pramaan/server/internal/evidence"
-	"github.com/BreaktroughF1/pramaan/server/internal/totp"
+	"github.com/Breaktroughf1/pramaan/server/internal/attest"
+	"github.com/Breaktroughf1/pramaan/server/internal/attest/attesttest"
+	"github.com/Breaktroughf1/pramaan/server/internal/audit"
+	"github.com/Breaktroughf1/pramaan/server/internal/evidence"
+	"github.com/Breaktroughf1/pramaan/server/internal/totp"
 )
 
 const apiKey = "test-api-key-0123456789abcdef0123456789"

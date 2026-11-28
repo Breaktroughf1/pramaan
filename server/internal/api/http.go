@@ -13,8 +13,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/BreaktroughF1/pramaan/server/internal/store"
-	"github.com/BreaktroughF1/pramaan/server/internal/webauthn"
+	"github.com/Breaktroughf1/pramaan/server/internal/store"
+	"github.com/Breaktroughf1/pramaan/server/internal/webauthn"
 )
 
 // B64 is binary data carried as unpadded base64url in JSON.

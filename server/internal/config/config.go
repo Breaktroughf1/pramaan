@@ -13,13 +13,13 @@ import (
 	"strings"
 	"time"
 
-	"github.com/BreaktroughF1/pramaan/server/internal/api"
-	"github.com/BreaktroughF1/pramaan/server/internal/attest"
-	"github.com/BreaktroughF1/pramaan/server/internal/audit"
-	"github.com/BreaktroughF1/pramaan/server/internal/pin"
-	"github.com/BreaktroughF1/pramaan/server/internal/policy"
-	"github.com/BreaktroughF1/pramaan/server/internal/store"
-	"github.com/BreaktroughF1/pramaan/server/internal/webauthn"
+	"github.com/Breaktroughf1/pramaan/server/internal/api"
+	"github.com/Breaktroughf1/pramaan/server/internal/attest"
+	"github.com/Breaktroughf1/pramaan/server/internal/audit"
+	"github.com/Breaktroughf1/pramaan/server/internal/pin"
+	"github.com/Breaktroughf1/pramaan/server/internal/policy"
+	"github.com/Breaktroughf1/pramaan/server/internal/store"
+	"github.com/Breaktroughf1/pramaan/server/internal/webauthn"
 )
 
 // Config is the JSON configuration file. Secrets come from the environment:

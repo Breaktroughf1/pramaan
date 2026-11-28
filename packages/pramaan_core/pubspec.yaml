@@ -4,7 +4,7 @@ description: >-
   device-binding and approval flows, TOTP, and the DeviceKeyStore interface
   implemented by pramaan_flutter.
 version: 0.1.0
-repository: https://github.com/BreaktroughF1/pramaan
+repository: https://github.com/Breaktroughf1/pramaan
 environment:
   sdk: ^3.3.0
 dependencies:

@@ -4,7 +4,7 @@ description: >-
   (StrongBox/TEE) with key attestation and BiometricPrompt, iOS Secure Enclave
   with App Attest. Implements pramaan_core's DeviceKeyStore.
 version: 0.1.0
-repository: https://github.com/BreaktroughF1/pramaan
+repository: https://github.com/Breaktroughf1/pramaan
 environment:
   sdk: ^3.3.0
   flutter: ">=3.19.0"

@@ -11,7 +11,7 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/BreaktroughF1/pramaan/server/internal/cbor"
+	"github.com/Breaktroughf1/pramaan/server/internal/cbor"
 )
 
 // OIDAppleNonce is the App Attest nonce extension.

@@ -17,9 +17,9 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/BreaktroughF1/pramaan/server/internal/audit"
-	"github.com/BreaktroughF1/pramaan/server/internal/config"
-	"github.com/BreaktroughF1/pramaan/server/internal/evidence"
+	"github.com/Breaktroughf1/pramaan/server/internal/audit"
+	"github.com/Breaktroughf1/pramaan/server/internal/config"
+	"github.com/Breaktroughf1/pramaan/server/internal/evidence"
 )
 
 // Version is set at build time.

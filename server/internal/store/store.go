@@ -19,11 +19,11 @@ import (
 	"sync"
 	"time"
 
-	"github.com/BreaktroughF1/pramaan/server/internal/pin"
-	"github.com/BreaktroughF1/pramaan/server/internal/policy"
-	"github.com/BreaktroughF1/pramaan/server/internal/totp"
-	"github.com/BreaktroughF1/pramaan/server/internal/txn"
-	"github.com/BreaktroughF1/pramaan/server/internal/webauthn"
+	"github.com/Breaktroughf1/pramaan/server/internal/pin"
+	"github.com/Breaktroughf1/pramaan/server/internal/policy"
+	"github.com/Breaktroughf1/pramaan/server/internal/totp"
+	"github.com/Breaktroughf1/pramaan/server/internal/txn"
+	"github.com/Breaktroughf1/pramaan/server/internal/webauthn"
 )
 
 // ErrNotFound is returned for unknown records.

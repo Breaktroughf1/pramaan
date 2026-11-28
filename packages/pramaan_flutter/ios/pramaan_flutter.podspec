@@ -2,9 +2,9 @@ Pod::Spec.new do |s|
   s.name             = 'pramaan_flutter'
   s.version          = '0.1.0'
   s.summary          = 'Secure Enclave device binding with App Attest for Pramaan.'
-  s.homepage         = 'https://github.com/BreaktroughF1/pramaan'
+  s.homepage         = 'https://github.com/Breaktroughf1/pramaan'
   s.license          = { :type => 'MIT', :file => '../../../LICENSE' }
-  s.author           = 'BreaktroughF1'
+  s.author           = 'Breaktroughf1'
   s.source           = { :path => '.' }
   s.source_files     = 'Classes/**/*'
   s.dependency 'Flutter'

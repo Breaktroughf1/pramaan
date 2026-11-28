@@ -11,8 +11,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/BreaktroughF1/pramaan/server/internal/audit"
-	"github.com/BreaktroughF1/pramaan/server/internal/policy"
+	"github.com/Breaktroughf1/pramaan/server/internal/audit"
+	"github.com/Breaktroughf1/pramaan/server/internal/policy"
 )
 
 // Source names the regulation the controls are drawn from.

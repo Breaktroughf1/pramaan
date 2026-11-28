@@ -14,7 +14,7 @@ import (
 	"math/big"
 	"time"
 
-	"github.com/BreaktroughF1/pramaan/server/internal/attest"
+	"github.com/Breaktroughf1/pramaan/server/internal/attest"
 )
 
 // Android is a fake attesting device and its root of trust.

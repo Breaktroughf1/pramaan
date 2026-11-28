@@ -25,7 +25,7 @@ import (
 	"math/big"
 	"slices"
 
-	"github.com/BreaktroughF1/pramaan/server/internal/cbor"
+	"github.com/Breaktroughf1/pramaan/server/internal/cbor"
 )
 
 // RP is relying-party configuration.
