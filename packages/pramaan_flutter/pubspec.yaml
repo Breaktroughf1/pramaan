@@ -20,7 +20,7 @@ flutter:
   plugin:
     platforms:
       android:
-        package: com.breaktrough.pramaan
+        package: com.breaktroughf1.pramaan
         pluginClass: PramaanPlugin
       ios:
         pluginClass: PramaanPlugin

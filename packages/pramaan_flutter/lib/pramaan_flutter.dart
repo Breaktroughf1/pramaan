@@ -78,7 +78,7 @@ class PramaanDeviceKeys implements DeviceKeyStore {
       : _channel = channel ?? const MethodChannel(channelName);
 
   /// Method channel name shared with the native code.
-  static const channelName = 'com.breaktrough.pramaan/keys';
+  static const channelName = 'com.breaktroughf1.pramaan/keys';
 
   /// Whether the device credential may replace the biometric.
   final bool allowDeviceCredential;

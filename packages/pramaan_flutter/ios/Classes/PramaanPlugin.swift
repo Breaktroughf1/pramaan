@@ -16,7 +16,7 @@ import UIKit
 /// The host app needs NSFaceIDUsageDescription in Info.plist and the App
 /// Attest entitlement (com.apple.developer.devicecheck.appattest-environment).
 public class PramaanPlugin: NSObject, FlutterPlugin {
-  static let channelName = "com.breaktrough.pramaan/keys"
+  static let channelName = "com.breaktroughf1.pramaan/keys"
 
   public static func register(with registrar: FlutterPluginRegistrar) {
     let channel = FlutterMethodChannel(name: channelName, binaryMessenger: registrar.messenger())
@@ -58,7 +58,7 @@ public class PramaanPlugin: NSObject, FlutterPlugin {
     }
   }
 
-  private func tag(_ alias: String) -> Data { Data("com.breaktrough.pramaan.\(alias)".utf8) }
+  private func tag(_ alias: String) -> Data { Data("com.breaktroughf1.pramaan.\(alias)".utf8) }
 
   private func deleteKey(alias: String) {
     let q: [String: Any] = [kSecClass as String: kSecClassKey, kSecAttrApplicationTag as String: tag(alias)]

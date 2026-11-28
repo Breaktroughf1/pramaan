@@ -1,4 +1,4 @@
-group 'com.breaktrough.pramaan'
+group 'com.breaktroughf1.pramaan'
 version '0.1.0'
 
 buildscript {
@@ -24,7 +24,7 @@ apply plugin: 'com.android.library'
 apply plugin: 'kotlin-android'
 
 android {
-    namespace 'com.breaktrough.pramaan'
+    namespace 'com.breaktroughf1.pramaan'
     compileSdk 34
 
     defaultConfig {

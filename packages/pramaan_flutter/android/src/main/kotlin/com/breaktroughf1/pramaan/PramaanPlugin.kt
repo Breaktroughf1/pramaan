@@ -1,4 +1,4 @@
-package com.breaktrough.pramaan
+package com.breaktroughf1.pramaan
 
 import android.content.pm.PackageManager
 import android.os.Build
@@ -227,7 +227,7 @@ class PramaanPlugin : FlutterPlugin, MethodChannel.MethodCallHandler, ActivityAw
     }
 
     companion object {
-        const val CHANNEL = "com.breaktrough.pramaan/keys"
+        const val CHANNEL = "com.breaktroughf1.pramaan/keys"
         private const val ANDROID_KEYSTORE = "AndroidKeyStore"
     }
 }
